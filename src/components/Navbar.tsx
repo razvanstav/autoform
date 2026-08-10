@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Shield, FileText, HelpCircle, MapPin } from 'lucide-react';
+import { Shield, FileText, Printer, HelpCircle, MapPin } from 'lucide-react';
 
 export function Navbar() {
   return (
@@ -23,13 +23,20 @@ export function Navbar() {
         </Link>
 
         {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-7">
+          <a
+            href="#documente-sediu"
+            className="text-sm font-semibold text-anthracite-800 hover:text-aur-600 transition-colors flex items-center gap-1.5"
+          >
+            <Printer className="w-4 h-4 text-aur-600" />
+            Ce acte îți facem la sediu
+          </a>
           <a
             href="#ghiduri"
             className="text-sm font-semibold text-anthracite-700 hover:text-aur-600 transition-colors flex items-center gap-1.5"
           >
             <FileText className="w-4 h-4" />
-            Ce acte îmi trebuie?
+            Ghiduri dosar
           </a>
           <a
             href="#cum-functioneaza"

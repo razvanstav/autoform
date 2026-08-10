@@ -16,12 +16,18 @@ import {
   CheckCircle2,
   MapPin,
   Clock,
-  Sparkles,
   HelpCircle,
-  PhoneCall,
   UserCheck,
   Printer,
-  Compass
+  Compass,
+  Building2,
+  ScrollText,
+  FileCheck2,
+  MessageSquareWarning,
+  Eye,
+  Check,
+  Zap,
+  Sparkles
 } from 'lucide-react';
 
 export default function LandingPage() {
@@ -44,6 +50,65 @@ export default function LandingPage() {
       return matchesCategory && matchesSearch;
     });
   }, [activeCategory, searchQuery]);
+
+  // List of documents the operator can prepare at the counter
+  const operatorDocuments = [
+    {
+      id: 'primarie',
+      title: 'Cerere generală către Primărie',
+      short: 'CG-01',
+      badge: 'Primăria Peretu',
+      icon: <Building2 className="w-6 h-6 text-blue-600" />,
+      bgColor: 'bg-blue-50/80 border-blue-100',
+      description: 'Pentru orice tip de solicitare administrativă adresată Primarului sau Consiliului Local.',
+      whenNeeded: 'Când ai nevoie de o aprobare, eliberare de acord, aviz, adeverință generală sau răspuns oficial la o situație personală.',
+      whatWeDo: 'Operatorul formulează cererea conform cerințelor administrative și o tipărește pe loc.',
+    },
+    {
+      id: 'fiscal',
+      title: 'Cerere pentru Certificat de Atestare Fiscală',
+      short: 'CF-02',
+      badge: 'Taxe & Impozite',
+      icon: <ScrollText className="w-6 h-6 text-amber-600" />,
+      bgColor: 'bg-amber-50/80 border-amber-100',
+      description: 'Actul oficial care atestă situația impozitelor și a datoriilor locale către bugetul comunei.',
+      whenNeeded: 'La vânzarea unui teren, casă sau autoturism, la dezbaterea moștenirii (notariat), credite bancare sau branșamente utilități.',
+      whatWeDo: 'Completăm cererea tipizată cu toate datele de identificare ale imobilului/bunului vizat.',
+    },
+    {
+      id: 'agricol',
+      title: 'Cerere pentru Adeverință din Registrul Agricol',
+      short: 'RA-03',
+      badge: 'Registru Agricol & APIA',
+      icon: <FileCheck2 className="w-6 h-6 text-emerald-600" />,
+      bgColor: 'bg-emerald-50/80 border-emerald-100',
+      description: 'Dovedește suprafețele de teren deținute/lucrate și efectivele de animale din gospodărie.',
+      whenNeeded: 'Obligatorie pentru dosarul anual APIA (subvenții), atestatul de producător, carnetul de comercializare sau dosare sociale.',
+      whatWeDo: 'Întocmim cererea cu specificarea exactă a scopului (APIA, veterinar etc.) și a anului agricol.',
+    },
+    {
+      id: 'petitie',
+      title: 'Petiție / Sesizare cetățenească',
+      short: 'PET-04',
+      badge: 'Sesizări Comunitare',
+      icon: <MessageSquareWarning className="w-6 h-6 text-purple-600" />,
+      bgColor: 'bg-purple-50/80 border-purple-100',
+      description: 'Sesizare oficială conform O.G. nr. 27/2002 pentru probleme edilitare sau comunitare.',
+      whenNeeded: 'Când vrei să semnalezi starea precară a drumurilor, iluminat public defect, salubritate sau alte probleme din comună.',
+      whatWeDo: 'Structurăm clar problema și locația exactă, solicitând termen legal de remediere și răspuns oficial.',
+    },
+    {
+      id: '544',
+      title: 'Solicitare Informații de Interes Public',
+      short: 'L544-05',
+      badge: 'Legea 544/2001',
+      icon: <Eye className="w-6 h-6 text-rose-600" />,
+      bgColor: 'bg-rose-50/80 border-rose-100',
+      description: 'Cerere legală pentru consultarea cheltuielilor, hotărârilor și proiectelor publice locale.',
+      whenNeeded: 'Când dorești să consulți bugete locale, contracte de achiziții, rapoarte de activitate sau decizii ale administrației.',
+      whatWeDo: 'Formulăm cererea în baza Legii 544/2001, specificând formatul dorit pentru primirea răspunsului (e-mail/poștă).',
+    },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FCFCFD]">
@@ -77,22 +142,22 @@ export default function LandingPage() {
               Nu știi ce acte îți trebuie? Îți explicăm simplu, pas cu pas.
             </p>
 
-            {/* CTA Button */}
+            {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href="#ghiduri"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-anthracite-950 hover:bg-black text-white font-extrabold text-base sm:text-lg shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 group"
+                href="#documente-sediu"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-aur-500 hover:bg-aur-400 text-black font-extrabold text-base sm:text-lg shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 group"
               >
-                <span>VEZI GHIDURILE</span>
-                <ArrowRight className="w-5 h-5 text-aur-400 group-hover:translate-x-1 transition-transform" />
+                <span>CE ACTE ÎȚI PUTEM FACE LA SEDIU</span>
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
 
               <a
-                href="#cum-functioneaza"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white hover:bg-gray-100 text-anthracite-800 font-bold text-base border border-gray-200 shadow-sm transition-all"
+                href="#ghiduri"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-anthracite-950 hover:bg-black text-white font-bold text-base shadow-md transition-all"
               >
-                <HelpCircle className="w-5 h-5 text-gray-500" />
-                <span>Cum funcționează?</span>
+                <FileText className="w-5 h-5 text-aur-400" />
+                <span>Vezi Ghidurile de Acte</span>
               </a>
             </div>
 
@@ -136,15 +201,100 @@ export default function LandingPage() {
           <StatsCounter />
         </section>
 
+        {/* NEW DEDICATED SECTION: "CU CE ACTE TE AJUTĂM LA SEDIU" */}
+        <section id="documente-sediu" className="py-16 sm:py-24 bg-white border-y border-gray-100">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Section Header */}
+            <div className="text-center max-w-3xl mx-auto mb-14">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-aur-100 text-aur-900 border border-aur-200 uppercase tracking-wider mb-3">
+                <Printer className="w-3.5 h-3.5 text-aur-700" />
+                Asistență Directă la Sediul Peretu
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-anthracite-950 tracking-tight leading-tight mb-4">
+                Ce documente îți redactăm și tipărim la sediu?
+              </h2>
+              <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
+                Nu trebuie să te chinui să completezi formulare complicate acasă. Vino la sediul nostru din Peretu, iar operatorul îți generează cererea oficială pe loc, gratuit, în mai puțin de 2 minute.
+              </p>
+            </div>
+
+            {/* List of 5 Documents */}
+            <div className="space-y-5">
+              {operatorDocuments.map((doc, index) => (
+                <div
+                  key={doc.id}
+                  className="bg-[#FCFCFD] rounded-3xl border border-gray-200/90 p-6 sm:p-8 hover:border-aur-400 hover:shadow-lg transition-all duration-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 group"
+                >
+                  {/* Left Column: Number, Icon & Titles */}
+                  <div className="flex items-start gap-4 sm:gap-5 flex-1">
+                    <div className="w-12 h-12 rounded-2xl bg-white border border-gray-200 flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                      {doc.icon}
+                    </div>
+                    <div className="space-y-1.5">
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <span className="text-xs font-black px-2.5 py-0.5 rounded-lg bg-anthracite-900 text-white">
+                          {doc.short}
+                        </span>
+                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-aur-50 text-aur-800 border border-aur-200">
+                          {doc.badge}
+                        </span>
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-black text-anthracite-950 leading-snug">
+                        {doc.title}
+                      </h3>
+                      <p className="text-sm text-gray-600 leading-relaxed max-w-2xl">
+                        {doc.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Right Column: "Când ai nevoie" box */}
+                  <div className="w-full md:w-80 bg-white rounded-2xl p-4 border border-gray-200 text-xs sm:text-sm space-y-2 shrink-0">
+                    <div className="flex items-start gap-2">
+                      <span className="font-bold text-anthracite-900 shrink-0">📌 Când ai nevoie:</span>
+                    </div>
+                    <p className="text-gray-600 leading-relaxed">
+                      {doc.whenNeeded}
+                    </p>
+                    <div className="pt-2 border-t border-gray-100 flex items-center gap-1.5 text-emerald-700 font-bold text-xs">
+                      <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" />
+                      <span>Format A4 oficial tipărit pe loc</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Bottom Callout Banner */}
+            <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-anthracite-900 to-anthracite-950 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+              <div className="space-y-1 text-center sm:text-left">
+                <h4 className="text-lg sm:text-xl font-bold flex items-center justify-center sm:justify-start gap-2">
+                  <Sparkles className="w-5 h-5 text-aur-400" />
+                  <span>Ai alt tip de cerere sau nu ești sigur?</span>
+                </h4>
+                <p className="text-sm text-gray-300">
+                  Treci pe la sediul din Peretu cu buletinul și te îndrumăm exact către ghișeul potrivit.
+                </p>
+              </div>
+              <a
+                href="#ghiduri"
+                className="shrink-0 px-6 py-3 rounded-xl bg-aur-500 hover:bg-aur-400 text-black font-extrabold text-sm shadow-md transition-all whitespace-nowrap"
+              >
+                Vezi actele necesare mai jos ↓
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* CITIZEN GUIDES SECTION ("Ce acte îmi trebuie?") */}
         <section id="ghiduri" className="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-aur-100 text-aur-900 border border-aur-200 uppercase tracking-wider mb-3">
               <Compass className="w-3.5 h-3.5 text-aur-700" />
-              Ghiduri Publice pentru Cetățeni
+              Ghiduri Pas cu Pas
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-anthracite-950 tracking-tight mb-4">
-              Ce acte îmi trebuie?
+              Ce acte îmi trebuie pentru dosar?
             </h2>
             <p className="text-base sm:text-lg text-gray-600">
               Alege situația ta administrativă pentru a vedea lista exactă de documente, pașii necesari și unde trebuie să mergi.
@@ -289,10 +439,10 @@ export default function LandingPage() {
 
                 <div className="shrink-0">
                   <a
-                    href="#ghiduri"
+                    href="#documente-sediu"
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-aur-500 hover:bg-aur-400 text-black font-extrabold text-sm shadow-lg transition-all"
                   >
-                    <span>Consultă actele necesare</span>
+                    <span>Vezi ce acte îți facem</span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
