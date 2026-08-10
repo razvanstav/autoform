@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Shield, Lock, User, ArrowLeft, AlertCircle, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
+import Image from 'next/image';
+import { Lock, User, ArrowLeft, AlertCircle, Loader2, Sparkles } from 'lucide-react';
 
 export default function OperatorLoginPage() {
   const router = useRouter();
@@ -65,16 +66,22 @@ export default function OperatorLoginPage() {
         {/* Top gold bar */}
         <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-aur-400 via-aur-500 to-aur-600" />
 
-        {/* Icon & Title */}
+        {/* Logo & Title */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-aur-100 border border-aur-200 flex items-center justify-center mx-auto mb-4 shadow-inner">
-            <Shield className="w-8 h-8 text-aur-800" />
+          <div className="relative h-20 w-36 mx-auto mb-3">
+            <Image
+              src="/logo.png"
+              alt="Logo"
+              fill
+              className="object-contain"
+              priority
+            />
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-anthracite-950 tracking-tight">
-            Ghișeul Digital AUR
+            Autentificare Operator
           </h1>
-          <p className="text-sm text-gray-500 mt-1 font-medium">
-            Autentificare dedicată reprezentantului de la sediu
+          <p className="text-xs text-gray-500 mt-1 font-medium">
+            Acces dedicat reprezentantului aflat la sediu
           </p>
         </div>
 
@@ -156,7 +163,7 @@ export default function OperatorLoginPage() {
       </div>
 
       <p className="text-xs text-gray-500 text-center mt-8">
-        Ghișeul AUR Peretu • Datele personale nu sunt stocate pe server
+        Ghișeul Digital • Datele personale nu sunt stocate pe server
       </p>
     </div>
   );

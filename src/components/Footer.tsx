@@ -1,21 +1,22 @@
 import React from 'react';
 import Link from 'next/link';
-import { MapPin, Phone, ShieldCheck, Heart, ArrowUp } from 'lucide-react';
+import Image from 'next/image';
+import { MapPin, Phone, ShieldCheck } from 'lucide-react';
 
 export function Footer() {
   return (
     <footer className="bg-anthracite-950 text-gray-400 border-t border-anthracite-800">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {/* Col 1: About */}
+          {/* Col 1: Logo & About */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-aur-500 flex items-center justify-center">
-                <span className="text-black font-extrabold text-lg">A</span>
-              </div>
-              <span className="font-extrabold text-xl text-white tracking-tight">
-                Ghișeul <span className="text-aur-400">AUR</span> Peretu
-              </span>
+            <div className="relative h-14 w-28">
+              <Image
+                src="/logo.png"
+                alt="Logo"
+                fill
+                className="object-contain brightness-110"
+              />
             </div>
             <p className="text-sm text-gray-400 leading-relaxed">
               Inițiativă civică gratuită dedicată sprijinirii cetățenilor în relația cu administrația publică locală și centrală. Simplu, clar, fără birocrație inutilă.

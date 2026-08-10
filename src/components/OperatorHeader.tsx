@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import confetti from 'canvas-confetti';
 import {
@@ -13,7 +14,6 @@ import {
   CheckCircle2,
   FileCheck,
   Users,
-  Sparkles
 } from 'lucide-react';
 import { StatsData } from '@/lib/types';
 
@@ -103,25 +103,17 @@ export function OperatorHeader() {
       )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Left: Branding & Location */}
+        {/* Left: Brand Logo Only */}
         <div className="flex items-center gap-4">
-          <Link href="/operator" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-aur-500 flex items-center justify-center text-black font-black text-xl shadow-md group-hover:scale-105 transition-transform">
-              A
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl tracking-tight text-white">
-                  Ghișeul <span className="text-aur-400">AUR</span>
-                </span>
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-aur-500/20 text-aur-300 border border-aur-500/30">
-                  Peretu
-                </span>
-              </div>
-              <span className="text-xs text-gray-400 font-medium flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                Ghișeul Digital • Operator activ
-              </span>
+          <Link href="/operator" className="flex items-center group py-2">
+            <div className="relative h-12 w-24 sm:h-14 sm:w-28 transition-transform duration-200 group-hover:scale-105">
+              <Image
+                src="/logo.png"
+                alt="Logo"
+                fill
+                className="object-contain brightness-110"
+                priority
+              />
             </div>
           </Link>
         </div>
