@@ -68,15 +68,17 @@ export default function OperatorLoginPage() {
 
         {/* Logo & Title */}
         <div className="text-center mb-8">
-          <div className="relative h-20 w-36 mx-auto mb-3">
-            <Image
-              src="/logo.png"
-              alt="Logo"
-              fill
-              className="object-contain"
-              priority
-            />
-          </div>
+          <Link href="/" className="inline-block group mb-3" title="Mergi pe prima pagină">
+            <div className="relative h-20 w-36 mx-auto transition-transform duration-200 group-hover:scale-105">
+              <Image
+                src="/logo.png"
+                alt="Logo Ghișeul AUR"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
+          </Link>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-anthracite-950 tracking-tight">
             Autentificare Operator
           </h1>

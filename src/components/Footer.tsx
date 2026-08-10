@@ -10,14 +10,16 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* Col 1: Logo & About */}
           <div className="space-y-4">
-            <div className="relative h-14 w-28">
-              <Image
-                src="/logo.png"
-                alt="Logo"
-                fill
-                className="object-contain brightness-110"
-              />
-            </div>
+            <Link href="/" className="inline-block group" title="Mergi pe prima pagină">
+              <div className="relative h-14 w-28 transition-transform duration-200 group-hover:scale-105">
+                <Image
+                  src="/logo.png"
+                  alt="Logo Ghișeul AUR"
+                  fill
+                  className="object-contain brightness-110"
+                />
+              </div>
+            </Link>
             <p className="text-sm text-gray-400 leading-relaxed">
               Inițiativă civică gratuită dedicată sprijinirii cetățenilor în relația cu administrația publică locală și centrală. Simplu, clar, fără birocrație inutilă.
             </p>

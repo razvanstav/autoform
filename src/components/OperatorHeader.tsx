@@ -103,13 +103,13 @@ export function OperatorHeader() {
       )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Left: Brand Logo Only */}
+        {/* Left: Brand Logo linking to Landing Page / */}
         <div className="flex items-center gap-4">
-          <Link href="/operator" className="flex items-center group py-2">
+          <Link href="/" className="flex items-center group py-2" title="Mergi pe prima pagină">
             <div className="relative h-12 w-24 sm:h-14 sm:w-28 transition-transform duration-200 group-hover:scale-105">
               <Image
                 src="/logo.png"
-                alt="Logo"
+                alt="Logo Ghișeul AUR"
                 fill
                 className="object-contain brightness-110"
                 priority
