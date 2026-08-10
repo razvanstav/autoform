@@ -1,0 +1,363 @@
+import { FormTemplate, FormField } from './types';
+
+export const COMMON_CITIZEN_FIELDS: FormField[] = [
+  {
+    name: 'nume',
+    label: 'Nume de familie',
+    type: 'text',
+    required: true,
+    placeholder: 'Ex: Popescu',
+    section: 'citizen',
+    gridCols: 2,
+  },
+  {
+    name: 'prenume',
+    label: 'Prenume',
+    type: 'text',
+    required: true,
+    placeholder: 'Ex: Ion',
+    section: 'citizen',
+    gridCols: 2,
+  },
+  {
+    name: 'cnp',
+    label: 'CNP (Cod Numeric Personal)',
+    type: 'text',
+    required: true,
+    placeholder: '13 cifre (ex: 1800101340012)',
+    section: 'citizen',
+    gridCols: 3,
+  },
+  {
+    name: 'ci_seria',
+    label: 'Seria CI',
+    type: 'text',
+    required: true,
+    placeholder: 'Ex: TR',
+    section: 'citizen',
+    gridCols: 3,
+  },
+  {
+    name: 'ci_numar',
+    label: 'Număr CI',
+    type: 'text',
+    required: true,
+    placeholder: 'Ex: 123456',
+    section: 'citizen',
+    gridCols: 3,
+  },
+  {
+    name: 'judet',
+    label: 'Județ domiciliu',
+    type: 'text',
+    required: true,
+    defaultValue: 'Teleorman',
+    placeholder: 'Ex: Teleorman',
+    section: 'citizen',
+    gridCols: 2,
+  },
+  {
+    name: 'localitate',
+    label: 'Localitate / Sat',
+    type: 'text',
+    required: true,
+    defaultValue: 'Peretu',
+    placeholder: 'Ex: Peretu',
+    section: 'citizen',
+    gridCols: 2,
+  },
+  {
+    name: 'adresa',
+    label: 'Adresă completă (stradă, număr, bloc etc.)',
+    type: 'text',
+    required: true,
+    placeholder: 'Ex: Str. Principală, Nr. 45',
+    section: 'citizen',
+    gridCols: 1,
+  },
+  {
+    name: 'telefon',
+    label: 'Număr de telefon (opțional)',
+    type: 'text',
+    required: false,
+    placeholder: 'Ex: 0722 000 000',
+    section: 'citizen',
+    gridCols: 2,
+  },
+  {
+    name: 'email',
+    label: 'Adresă email (opțional)',
+    type: 'text',
+    required: false,
+    placeholder: 'Ex: cetatean@exemplu.ro',
+    section: 'citizen',
+    gridCols: 2,
+  },
+];
+
+export const FORM_TEMPLATES: FormTemplate[] = [
+  {
+    id: 'form-1',
+    slug: 'cerere-generala-primarie',
+    title: 'Cerere generală către Primărie',
+    institution: 'Primăria Comunei Peretu / Primarului Comunei Peretu',
+    description: 'Formular standard pentru orice solicitare administrativă adresată autorităților publice locale din Peretu.',
+    shortCode: 'CG-01',
+    badge: 'Primărie',
+    legalBasis: 'Conform Codului Administrativ (O.U.G. 57/2019)',
+    pdfTemplate: 'cerere_generala',
+    active: true,
+    fields: [
+      ...COMMON_CITIZEN_FIELDS,
+      {
+        name: 'destinatar',
+        label: 'Către instituția / funcția',
+        type: 'text',
+        required: true,
+        defaultValue: 'Domnului Primar al Comunei Peretu, Județul Teleorman',
+        placeholder: 'Ex: Domnului Primar al Comunei Peretu',
+        section: 'request',
+        gridCols: 1,
+      },
+      {
+        name: 'obiect_solicitare',
+        label: 'Obiectul cererii (pe scurt)',
+        type: 'text',
+        required: true,
+        placeholder: 'Ex: Solicitare eliberare acord / adeverință / aviz',
+        section: 'request',
+        gridCols: 1,
+      },
+      {
+        name: 'continut_cerere',
+        label: 'Descrierea detaliată a solicitării și motivele',
+        type: 'textarea',
+        required: true,
+        rows: 5,
+        placeholder: 'Subsemnatul/a, prin prezenta vă rog să binevoiți a-mi aproba / elibera...',
+        section: 'request',
+        gridCols: 1,
+      },
+      {
+        name: 'acte_anexate',
+        label: 'Documente anexate în copie (opțional)',
+        type: 'text',
+        required: false,
+        placeholder: 'Ex: Copie CI, copie titlu de proprietate, schiță plan',
+        section: 'request',
+        gridCols: 1,
+      }
+    ]
+  },
+  {
+    id: 'form-2',
+    slug: 'cerere-certificat-fiscal',
+    title: 'Cerere certificat fiscal',
+    institution: 'Compartimentul Impozite și Taxe Locale – Primăria Peretu',
+    description: 'Solicitare oficială pentru eliberarea certificatului de atestare fiscală privind impozitele și taxele locale.',
+    shortCode: 'CF-02',
+    badge: 'Taxe & Impozite',
+    legalBasis: 'Conform Legii 207/2015 privind Codul de procedură fiscală',
+    pdfTemplate: 'certificat_fiscal',
+    active: true,
+    fields: [
+      ...COMMON_CITIZEN_FIELDS,
+      {
+        name: 'scop_solicitare',
+        label: 'Scopul eliberării certificatului',
+        type: 'select',
+        required: true,
+        defaultValue: 'notariat_vanzare',
+        section: 'request',
+        gridCols: 2,
+        options: [
+          { label: 'Vânzare / Înstrăinare bunuri (Notariat)', value: 'notariat_vanzare' },
+          { label: 'Dezbatere succesiune / Moștenire', value: 'succesiune' },
+          { label: 'Înstrăinare / Radiere autovehicul', value: 'auto' },
+          { label: 'Obținere credit bancar / Ipotecă', value: 'banca' },
+          { label: 'Branșament utilități (gaze, apă, curent)', value: 'utilitati' },
+          { label: 'Alte motive administrative', value: 'altele' }
+        ]
+      },
+      {
+        name: 'detalii_bunuri',
+        label: 'Mențiuni bunuri / proprietăți vizate',
+        type: 'text',
+        required: false,
+        placeholder: 'Ex: Imobil situat în Peretu, str. ..., sau autoturism marca ...',
+        section: 'request',
+        gridCols: 2,
+      },
+      {
+        name: 'mentiuni_speciale',
+        label: 'Alte mențiuni sau adrese de expediere',
+        type: 'text',
+        required: false,
+        placeholder: 'Ex: Solicit eliberarea în regim de urgență / ridicare personală',
+        section: 'request',
+        gridCols: 1,
+      }
+    ]
+  },
+  {
+    id: 'form-3',
+    slug: 'cerere-adeverinta-registru-agricol',
+    title: 'Cerere adeverință Registru Agricol',
+    institution: 'Biroul Registru Agricol – Primăria Comunei Peretu',
+    description: 'Cerere pentru eliberarea adeverinței privind terenurile agricole, suprafețele cultivate și animalele înscrise.',
+    shortCode: 'RA-03',
+    badge: 'Agricol',
+    legalBasis: 'Conform O.G. 28/2008 privind Registrul Agricol',
+    pdfTemplate: 'registru_agricol',
+    active: true,
+    fields: [
+      ...COMMON_CITIZEN_FIELDS,
+      {
+        name: 'scop_adeverinta',
+        label: 'Destinația adeverinței',
+        type: 'select',
+        required: true,
+        defaultValue: 'apia',
+        section: 'request',
+        gridCols: 2,
+        options: [
+          { label: 'Dosar APIA (Cerere Unică de Plată)', value: 'apia' },
+          { label: 'Atestat de producător / Carnet comercializare', value: 'producator' },
+          { label: 'Dosar Ajutor Social / Venit Minim de Incluziune', value: 'social' },
+          { label: 'Dispensar Veterinar / Circumscripție Sanitară', value: 'veterinar' },
+          { label: 'Alte instituții publice', value: 'altele' }
+        ]
+      },
+      {
+        name: 'an_referinta',
+        label: 'Anul agricol de referință',
+        type: 'text',
+        required: true,
+        defaultValue: '2026',
+        placeholder: 'Ex: 2026',
+        section: 'request',
+        gridCols: 2,
+      },
+      {
+        name: 'suprafata_sau_animale',
+        label: 'Specificați datele solicitate (terenuri, animale, clădiri)',
+        type: 'textarea',
+        required: true,
+        rows: 3,
+        defaultValue: 'Solicit adeverință cu privire la suprafața totală de teren agricol (proprietate / arendă) și efectivele de animale înscrise la poziția de rol agricol a gospodăriei mele.',
+        placeholder: 'Ex: Suprafața de teren extravilan de 3,5 ha și efectivul de 2 bovine...',
+        section: 'request',
+        gridCols: 1,
+      }
+    ]
+  },
+  {
+    id: 'form-4',
+    slug: 'petitie-sesizare',
+    title: 'Petiție / Sesizare cetățenească',
+    institution: 'Primăria Comunei Peretu / Consiliul Local Peretu',
+    description: 'Formular oficial pentru semnalarea unei probleme comunitare, administrative sau de utilitate publică.',
+    shortCode: 'PET-04',
+    badge: 'Sesizări',
+    legalBasis: 'Conform O.G. nr. 27/2002 privind reglementarea activității de soluționare a petițiilor',
+    pdfTemplate: 'petitie',
+    active: true,
+    fields: [
+      ...COMMON_CITIZEN_FIELDS,
+      {
+        name: 'obiect_petitie',
+        label: 'Problema / Subiectul petiției',
+        type: 'text',
+        required: true,
+        placeholder: 'Ex: Starea drumului comunal / Iluminat public defect / Depozitare deșeuri',
+        section: 'request',
+        gridCols: 1,
+      },
+      {
+        name: 'locatie_problema',
+        label: 'Locația exactă a problemei sesizate',
+        type: 'text',
+        required: true,
+        placeholder: 'Ex: Str. Câmpului, intersecție cu Str. Morii, Peretu',
+        section: 'request',
+        gridCols: 1,
+      },
+      {
+        name: 'continut_petitie',
+        label: 'Descrierea faptei / solicitării de remediere',
+        type: 'textarea',
+        required: true,
+        rows: 5,
+        placeholder: 'Vă aduc la cunoștință faptul că în zona menționată...',
+        section: 'request',
+        gridCols: 1,
+      },
+      {
+        name: 'solicitare_raspuns',
+        label: 'Modalitatea dorită de primire a răspunsului',
+        type: 'select',
+        required: true,
+        defaultValue: 'posta_domiciliu',
+        section: 'request',
+        gridCols: 2,
+        options: [
+          { label: 'Prin poștă la adresa de domiciliu', value: 'posta_domiciliu' },
+          { label: 'Prin poștă electronică (e-mail)', value: 'email' },
+          { label: 'Ridicarea răspunsului de la registratura primăriei', value: 'ridicare_personala' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'form-5',
+    slug: 'solicitare-informatii-publice',
+    title: 'Solicitare informații de interes public',
+    institution: 'Primăria Comunei Peretu – Responsabil Legea 544/2001',
+    description: 'Cerere oficială pentru obținerea de date, rapoarte, hotărâri sau bugete publice conform Legii 544/2001.',
+    shortCode: 'L544-05',
+    badge: 'Transparență',
+    legalBasis: 'Conform Legii nr. 544/2001 privind liberul acces la informațiile de interes public',
+    pdfTemplate: 'informatii_publice',
+    active: true,
+    fields: [
+      ...COMMON_CITIZEN_FIELDS,
+      {
+        name: 'informatii_solicitate',
+        label: 'Informațiile de interes public solicitate',
+        type: 'textarea',
+        required: true,
+        rows: 4,
+        placeholder: 'Ex: Bugetul alocat lucrărilor de reabilitare a drumurilor din anul 2025 / Copie după Hotărârea Consiliului Local nr. ...',
+        section: 'request',
+        gridCols: 1,
+      },
+      {
+        name: 'scop_utilizare',
+        label: 'Informații suplimentare / clarificări (opțional)',
+        type: 'text',
+        required: false,
+        placeholder: 'Ex: În vederea documentării cetățenești',
+        section: 'request',
+        gridCols: 1,
+      },
+      {
+        name: 'format_comunicare',
+        label: 'Formatul de comunicare a răspunsului',
+        type: 'select',
+        required: true,
+        defaultValue: 'electronic',
+        section: 'request',
+        gridCols: 2,
+        options: [
+          { label: 'În format electronic (pe adresa de e-mail)', value: 'electronic' },
+          { label: 'Pe suport de hârtie (la adresa de domiciliu)', value: 'hartie' },
+          { label: 'Consultarea documentelor la sediul instituției', value: 'consultare' }
+        ]
+      }
+    ]
+  }
+];
+
+export function getFormTemplateBySlug(slug: string): FormTemplate | undefined {
+  return FORM_TEMPLATES.find((t) => t.slug === slug && t.active);
+}
