@@ -28,16 +28,6 @@ Platforma are două componente complet distincte:
 
 ---
 
-## 🔑 Credențiale Operator (Demo MVP)
-
-- **URL Autentificare**: `http://localhost:3000/operator/login`
-- **Utilizator**: `admin`
-- **Parolă**: `GhiseuAUR!2026#Peretu`
-
-*(Configurate în `.env.local` și procesate exclusiv server-side).*
-
----
-
 ## 🚀 Rulare și Dezvoltare Locală
 
 ### 1. Instalare dependințe
@@ -64,12 +54,7 @@ npm run start
 
 ---
 
-## 🗄️ Bază de Date & Producție (PostgreSQL)
 
-- **Mod Local / Zero-Config**: Aplicația rulează direct cu persistență automată a statisticilor agregate în `data/stats.json`.
-- **Mod Producție PostgreSQL**: Setați variabila de mediu `DATABASE_URL` în `.env.local` sau în panoul de hosting:
-  ```env
-  DATABASE_URL="postgresql://user:password@host:5432/ghiseul_aur"
   ```
 
 ---
